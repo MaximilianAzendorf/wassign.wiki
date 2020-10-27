@@ -1,5 +1,3 @@
-# The algorithm behind wsolve
-
 ## High-level overview
 
 The high level algorithm is based on [shotgun hill climbing](https://en.wikipedia.org/wiki/Hill_climbing):
