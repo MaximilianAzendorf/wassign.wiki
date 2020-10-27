@@ -6,7 +6,7 @@ The high level algorithm is based on [shotgun hill climbing](https://en.wikipedi
 3. Find a "neighbor scheduling" of the given scheduling (by moving a single event to another slot, if possible) and solve the assignment again. Repeat this until the solution of the neighbor scheduling is worse than the one before (this is the *hill climbing* part).
 3. Do the above again and again until the timeout is reached (this is the *shotgun* part). The best solution found by then is the output of the program.
 
-## Solution scoring
+# Solution scoring
 
 The algorithm needs to compare solutions based on how "good" they are. This is accomplished by assigning a score to each solution. This score is a pair *(major, minor)* defined as follows:
 - Major score: The major score of a solution is the lowest preference any of the participants gave to one of the events they were assigned to. This is also called the *preference minimum* of a solution.
