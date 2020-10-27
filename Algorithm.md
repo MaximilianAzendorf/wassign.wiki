@@ -1,4 +1,4 @@
-## High-level overview
+# High-level overview
 
 The high level algorithm is based on [shotgun hill climbing](https://en.wikipedia.org/wiki/Hill_climbing):
 1. Find a possible scheduling using a randomized depth-first search.
@@ -6,7 +6,7 @@ The high level algorithm is based on [shotgun hill climbing](https://en.wikipedi
 3. Find a "neighbor scheduling" of the given scheduling (by moving a single event to another slot, if possible) and solve the assignment again. Repeat this until the solution of the neighbor scheduling is worse than the one before (this is the *hill climbing* part).
 3. Do the above again and again until the timeout is reached (this is the *shotgun* part). The best solution found by then is the output of the program.
 
-### Solution scoring
+## Solution scoring
 
 The algorithm needs to compare solutions based on how "good" they are. This is accomplished by assigning a score to each solution. This score is a pair *(major, minor)* defined as follows:
 - Major score: The major score of a solution is the lowest preference any of the participants gave to one of the events they were assigned to. This is also called the *preference minimum* of a solution.
@@ -16,11 +16,11 @@ Two of these scores are first compared by the major, then (if equal) by the mino
 
 This means that a solution where someone got assigned to an event for which they gave a preference of 10 is always worse than a solution where everyone gave their assigned workshops a preference of 11 or higher.
 
-## Scheduling solving using backtraking
+# Scheduling solving using backtraking
 
 Valid schedulings are generated using a randomized depth-first backtracking search. Subtrees in the solution space are pruned on multiple conditions to reduce the search space as much as possible. Apart from that, another heuristic is used in order to find schedulings that allow for better assignment solutions:
 
-### Critical set heuristic
+## Critical set heuristic
 
 Additionally to the basic backtracking search, the algorithm tries to satisfy *critical sets* as a heurstic to find schedulings that allow the preference minimum to be as high as possible (which is the main scoring criterion as described before).
 
@@ -33,7 +33,7 @@ For example, given 3 slots, 6 events *A, B, C, D, E, F* and a participant with p
 This also allows us to immediately calculate an upper bound for the preference minimum: A critical set with fewer elements than there are slots can not be satisfied by any scheduling. For the example above, a critical set for *p*=20 would be {*C, E*} which has only 2 elements (
 which is less than the number of slots, 3 in this case), so we know that the preference minimum has to be lower than 20.
 
-## Assignment solving using (integer) linear optimization
+# Assignment solving using (integer) linear optimization
 
 The best possible assignment for a given scheduling is computed by transforming the scheduling and all preferences into a [min-cost flow](https://en.wikipedia.org/wiki/Minimum-cost_flow_problem) instance and solving it using a dedicated solver. Because it is possible to specify extra constraints, this min-cost flow can not be solved directly, but has to be transformed into a [mixed-integer programming](https://en.wikipedia.org/wiki/Integer_programming) instance instead:
 
