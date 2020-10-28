@@ -8,7 +8,7 @@ The high level algorithm is based on [shotgun hill climbing](https://en.wikipedi
 
 # Solution scoring
 
-The algorithm needs to compare solutions based on how "good" they are. This is accomplished by assigning a score to each solution. This score is a pair *(major, minor)* defined as follows:
+In order to optimize found solutions, the algorithm needs to compare solutions based on how "good" they are. This is accomplished by assigning a score to each solution. This score is a pair *(major, minor)* defined as follows:
 - Major score: The major score of a solution is the lowest preference any of the participants gave to one of the events they were assigned to. This is also called the *preference minimum* of a solution.
 - Minor score: Let *p1, p2, ..., pn* be the list of all preferences that were assigned by a participant to one of the events they were assigned to and *P* the maximum of all preferences. The minor score is the sum over *(P-pk)^e* for all *k*=*1...n*, where *e* is the preference exponent, a parameter that can be freely picked and should be greater than one. Generally speaking, a higher preference exponent yields a "fairer" solution.
 
@@ -18,25 +18,37 @@ This means that a solution where someone got assigned to an event for which they
 
 # Scheduling solving using backtraking
 
-Valid schedulings are generated using a randomized depth-first backtracking search. Subtrees in the solution space are pruned on multiple conditions to reduce the search space as much as possible. Apart from that, another heuristic is used in order to find schedulings that allow for better assignment solutions:
+Valid schedulings are generated using a randomized (meaning solutions are visited in a randomized order) depth-first backtracking search. Subtrees in the solution space are pruned on multiple conditions (the participant limit of an event, extra constraints etc.) to reduce the search space as much as possible. Apart from that, another heuristic, called *critical set analysis*, is used in order to find schedulings that allow for better assignment solutions.
 
-## Critical set heuristic
+## Critical set analysis
 
-Additionally to the basic backtracking search, the algorithm tries to satisfy *critical sets* as a heurstic to find schedulings that allow the preference minimum to be as high as possible (which is the main scoring criterion as described before).
+### Definition
+
+While backtracking for valid scheduling solutions, the algorithm tries to satisfy *critical sets* as a heurstic to find schedulings that allow the preference minimum to be as high as possible (which is the main scoring criterion as described before).
 
 Critical sets are computed statically once before the actual algorithm starts and are defined as follows:
 
 A critical set is a set of events (labeled with a preference *p*) that have to cover all slots as a necessary prerequisite for the preference minimum to be at least *p*.
 
-For example, given 3 slots, 6 events *A, B, C, D, E, F* and a participant with preferences `0, 10, 100, 5, 20, 0`. A critical set for *p*=10 would be {*B, C, E*}, because in order for the preference limit to be 10 or higher, these three events have to cover all three slots; a scheduling where two of these events are in the same slot would not *satisfy* this critical set, thus there would be no assignment for this scheduling where the preference minimum is 10 or higher.
+##### Example
+
+Given 3 slots, 6 events *A, B, C, D, E, F* and a participant with preferences `0, 10, 100, 5, 20, 0`. A critical set for *p*=10 would be {*B, C, E*}, because in order for the preference limit to be 10 or higher, these three events have to cover all three slots; a scheduling where two of these events are in the same slot would not *satisfy* this critical set, thus there would be no assignment for this scheduling where the preference minimum is 10 or higher.
 
 This also allows us to immediately calculate an upper bound for the preference minimum: A critical set with fewer elements than there are slots can not be satisfied by any scheduling. For the example above, a critical set for *p*=20 would be {*C, E*} which has only 2 elements (
 which is less than the number of slots, 3 in this case), so we know that the preference minimum has to be lower than 20.
+
+### Usage in the scheduling solver
+
+The scheduling solver tries to satisfy all critical sets above a certain preference level *p*, which starts at 0, meaning the solver first tries to find scheduling that (as far as critical sets go) permit a solution where everyone person *could* get assigned to workshops for which they have preference 0 in their preference vector. 
+
+The solver tries to find a satisfying solution until the critical set timeout (see [Options](wiki/Options) is over. If the solver did not find a solution in time, it proceeds to increase *p* by one (or more if this preference level is not present in the input), trying again to satisfy the (now reduced) set of critical sets above preference level *p*. This whole process is repeated until a scheduling solution is found.
+
+The critical set analysis can take considerable amounts of time (especially on large inputs), but tends to greatly accelerate the actual optimization process.
 
 # Assignment solving using (integer) linear optimization
 
 The best possible assignment for a given scheduling is computed by transforming the scheduling and all preferences into a [min-cost flow](https://en.wikipedia.org/wiki/Minimum-cost_flow_problem) instance and solving it using a dedicated solver. Because it is possible to specify extra constraints, this min-cost flow can not be solved directly, but has to be transformed into a [mixed-integer programming](https://en.wikipedia.org/wiki/Integer_programming) instance instead:
 
-Additional constraints are realised by removing certain edges from the min-cost flow instance or by adding so-called *edge groups*. An edge group is a set of edges in the min-cost flow instance which have capacity 1 and where all edges in the set have to have the same flow in the solution. Because these edge groups can not be expressed in a min-cost flow instance, the min-cost flow instance is instead transformed into a MIP instance; exactly one integer variable is added for each edge group. If there are no edge groups, no integer variables are present.
+Additional constraints are realised by removing certain edges from the min-cost flow instance or by adding so-called *edge groups*. An edge group is a set of edges in the min-cost flow instance which have capacity 1 and where all edges in the set have to have the same flow in the solution. Because these edge groups can not be expressed in a min-cost flow instance, the min-cost flow instance is instead transformed into a MIP instance; exactly one integer variable is added for each edge group. If there are no edge groups, no integer variables are present and the problem reduces to a normal linear optimization problem (which can  be solved efficiently).
 
 This MIP instance is then solved using an external MIP solver.
