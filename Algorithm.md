@@ -41,7 +41,7 @@ which is less than the number of slots, 3 in this case), so we know that the pre
 
 The scheduling solver tries to satisfy all critical sets above a certain preference level *p*, which starts at 0, meaning the solver first tries to find scheduling that (as far as critical sets go) permit a solution where everyone person *could* get assigned to workshops for which they have preference 0 in their preference vector. 
 
-The solver tries to find a satisfying solution until the critical set timeout (see [Options](Options) is over. If the solver did not find a solution in time, it proceeds to increase *p* by one (or more if this preference level is not present in the input), trying again to satisfy the (now reduced) set of critical sets above preference level *p*. This whole process is repeated until a scheduling solution is found.
+The solver tries to find a satisfying solution until the critical set timeout (see [Options](Options)) is over. If the solver did not find a solution in time, it proceeds to increase *p* by one (or more if this preference level is not present in the input), trying again to satisfy the (now reduced) set of critical sets above preference level *p*. This whole process is repeated until a scheduling solution is found.
 
 The critical set analysis can take considerable amounts of time (especially on large inputs), but tends to greatly accelerate the actual optimization process.
 
