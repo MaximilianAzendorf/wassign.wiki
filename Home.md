@@ -1,1 +1,1 @@
-Welcome to the wsolve wiki!
+This is the wsolve documentation. Please consult the sidebar for further information.
