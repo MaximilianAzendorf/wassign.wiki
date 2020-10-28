@@ -59,7 +59,7 @@ You can specify additional constraints which the scheduling and/or assignment so
 
     (constraint) [constraint]
 
-For more information on constraints see [Constraints](wiki/Conditions).
+For more information on constraints see [Constraints](Constraints).
 
 # CSV files
 
