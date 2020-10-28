@@ -24,7 +24,7 @@ There are four types of lines in an input file:
 
 ##### Slot descriptions
 
-Slot descriptions begin with `(slot)`, followed by a name.
+Slot descriptions begin with `(slot)`, followed by a name. If you do not specify a slot, wsolve will assume that all events are happening in a single "slot" and will skip the scheduling solver, just calculating an assignment.
 
 ##### Event descriptions
 
