@@ -64,4 +64,4 @@ Also note that contradicting constraints (or generally constraints that are impo
 
 Constraints regarding event scheduling limit the number of valid schedulings (or even cause the inexistence of one), which in turn worsens the speed at which wsolve will optimize the solution.
 
-Other constraints can introduce interger variables into the generated MIP problem which is used by wsolve to calculate optimal assignments fo a given scheduling (more on that under [Algorithm](Algorithm). Solving a MIP problem is inefficient and may be even infeasible if there are many integer variables.
+Other constraints can introduce interger variables into the generated MIP problem which is used by wsolve to calculate optimal assignments fo a given scheduling (more on that under [Algorithm](Algorithm)). Solving a MIP problem is inefficient and may be even infeasible if there are many integer variables.
