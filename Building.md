@@ -2,7 +2,7 @@ To build wsolve under Linux, you need the following prerequisites:
 
 * CMake (> 3.15)
 * A C++ compiler that supports C++17 (tested with GCC)
-* [Boost](https://www.boost.org/) (with program_options and thread as static libraries)
+* [Boost](https://www.boost.org/) (no compiled libraries needed)
 * [Google OR-Tools](https://github.com/google/or-tools)
 
 After making sure all prerequisites are met you can build wsolve:
