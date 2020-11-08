@@ -2,6 +2,8 @@ Input files can either be wsolve-specific input files or regular CSV files.
 
 # wsolve-specific input files
 
+_A note on names: Names (of slots, events etc.) in the input must not contain these characters:_ `:,[]`.
+
 wsolve-specific input files have to follow a certain format. Below you see an example input file:
 
     (slot) Morning
@@ -24,7 +26,7 @@ There are four types of lines in an input file:
 
 ##### Slot descriptions
 
-Slot descriptions begin with `(slot)`, followed by a name. If you do not specify a slot, wsolve will assume that all events are happening in a single "slot" and will skip the scheduling solver, just calculating an assignment.
+Slot descriptions begin with `(slot)`, followed by a name (see below on naming restrictions). If you do not specify a slot, wsolve will assume that all events are happening in a single "slot" and will skip the scheduling solver, just calculating an assignment.
 
 ##### Event descriptions
 
@@ -38,7 +40,7 @@ or
 
 Explanation for the individual placeholders:
 
-* `event-name`: The name of the event.
+* `event-name`: The name of the event (see below on naming restrictions).
 * `min-participants`, `max-participants`: The minimum and maximum number of persons that can be assigned to this event.
 * `list-of-options` (optional): A comma-separated list of zero or more options:
   - `n parts`: This event has multiple parts, meaning that it will occupy *n* consecutive slots. Internally, the workshop will be transformed into *n* workshops and appropriate constraints.
@@ -47,7 +49,7 @@ Explanation for the individual placeholders:
 
 ##### Person descriptions
 
-Person descriptions begin with `(person)` and have to follow the following syntax: 
+Person descriptions begin with `(person)` and have to follow the following syntax (see below on naming restrictions): 
 
     (person) [name]: [preference for event n]{N times}
 
@@ -55,7 +57,7 @@ Preferences are positive integers and *N* is the number of events, so for each p
 
 ##### Constraint descriptions
 
-You can specify additional constraints which the scheduling and/or assignment solution have to satisfy. A constraint line has to follow the following syntax:
+You can specify additional constraints which the scheduling and/or assignment solution have to satisfy. A constraint line has to follow the following syntax (see below on naming restrictions):
 
     (constraint) [constraint]
 
